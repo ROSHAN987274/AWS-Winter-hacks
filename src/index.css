@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink-900: #0B1B2E;
+  --color-ink-800: #12263F;
+  --color-ink-700: #33465C;
+  --color-ink-500: #5B6B7E;
+  --color-ink-200: #DDD6C8;
+  --color-paper: #F7F4EE;
+  --color-sand: #EFEAE0;
+  --color-white: #FFFFFF;
+  --color-rescue-red: #D7263D;
+  --color-rescue-red-tint: #FBE9EC;
+  --color-amber: #E8751A;
+  --color-sun: #E5B80B;
+  --color-leaf: #2F8F5B;
+  --color-teal: #1F8A8A;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    background-color: var(--color-paper);
+    color: var(--color-ink-900);
+    font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Noto Sans Tamil", "Noto Sans Devanagari", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html.text-scale-lg {
+    font-size: 18px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink-900);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Bricolage Grotesque", "Archivo", "Noto Sans Tamil", "Noto Sans Devanagari", sans-serif;
+    line-height: 1.1;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+
+  .bg-ink-900 *:focus-visible,
+  .bg-ink-800 *:focus-visible,
+  header.bg-ink-900 *:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 60;
+    background-color: var(--color-ink-900);
+    color: #FFFFFF;
+    padding: 12px 18px;
+    font-weight: 600;
+    border: 2px solid #FFFFFF;
+    border-radius: 12px;
+  }
+
+  .skip-link:focus {
+    left: 12px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes routeDashMove {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes pinRingPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.25;
+  }
+}
+
+@keyframes fadeRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tabSlideFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.anim-route-dash {
+  animation: routeDashMove 2.4s linear infinite;
+}
+
+.anim-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinRingPulse 2.6s ease-in-out infinite;
+}
+
+.anim-soft-breathe {
+  animation: softBreathe 2.4s ease-in-out infinite;
+}
+
+.anim-fade-rise {
+  animation: fadeRiseIn 0.42s ease-out both;
+}
+
+.anim-tab-enter {
+  animation: tabSlideFade 0.25s ease-out both;
+}
+
+/* Hover lift strictly on pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .card-lift {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Pause loops when tab is hidden via html.tab-hidden */
+html.tab-hidden .anim-route-dash,
+html.tab-hidden .anim-pin-pulse,
+html.tab-hidden .anim-soft-breathe {
+  animation-play-state: paused !important;
+}
+
+/* Mandatory reduced-motion guards (OS preference + explicit user toggle) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduce-motion,
+html[data-reduce-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after,
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

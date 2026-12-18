@@ -1,0 +1,58 @@
+export const PHOTO_SLOTS = {
+  'story-adyar-flood': {
+    src: null,
+    width: 640,
+    height: 360,
+    tone: 'teal',
+    motif: 'flood',
+  },
+  'story-velachery-medical': {
+    src: null,
+    width: 640,
+    height: 360,
+    tone: 'red',
+    motif: 'transport',
+  },
+  'story-tambaram-supplies': {
+    src: null,
+    width: 640,
+    height: 360,
+    tone: 'leaf',
+    motif: 'supplies',
+  },
+  'avatar-ananya': {
+    src: null,
+    width: 96,
+    height: 96,
+    tone: 'teal',
+    initials: 'AK',
+  },
+  'avatar-ramesh': {
+    src: null,
+    width: 96,
+    height: 96,
+    tone: 'amber',
+    initials: 'RS',
+  },
+  'avatar-fatima': {
+    src: null,
+    width: 96,
+    height: 96,
+    tone: 'leaf',
+    initials: 'FB',
+  },
+  'cta-volunteer': {
+    src: null,
+    width: 480,
+    height: 270,
+    tone: 'teal',
+    motif: 'volunteer',
+  },
+  'cta-coordinator': {
+    src: null,
+    width: 480,
+    height: 270,
+    tone: 'amber',
+    motif: 'coordinator',
+  },
+};

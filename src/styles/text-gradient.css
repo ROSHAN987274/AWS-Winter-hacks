@@ -1,0 +1,66 @@
+/* Only allowed gradients in the entire application: large bold text phrases on public pages */
+.text-gradient-fire {
+  color: #C4510F;
+  background-image: linear-gradient(90deg, #D7263D 0%, #C4510F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-sea {
+  color: #0F7F6D;
+  background-image: linear-gradient(90deg, #0F7F6D 0%, #1F5FBF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-fire-on-dark {
+  color: #FFC83D;
+  background-image: linear-gradient(90deg, #FFC83D 0%, #FF8A3D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-sea-on-dark {
+  color: #5FD6C2;
+  background-image: linear-gradient(90deg, #5FD6C2 0%, #7DB8FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient-fire {
+    background-image: none;
+    color: #C4510F;
+    -webkit-text-fill-color: currentColor;
+  }
+  .text-gradient-sea {
+    background-image: none;
+    color: #0F7F6D;
+    -webkit-text-fill-color: currentColor;
+  }
+  .text-gradient-fire-on-dark {
+    background-image: none;
+    color: #FFC83D;
+    -webkit-text-fill-color: currentColor;
+  }
+  .text-gradient-sea-on-dark {
+    background-image: none;
+    color: #5FD6C2;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  .text-gradient-fire,
+  .text-gradient-sea,
+  .text-gradient-fire-on-dark,
+  .text-gradient-sea-on-dark {
+    background-image: none !important;
+    color: CanvasText !important;
+    -webkit-text-fill-color: CanvasText !important;
+  }
+}

@@ -1,0 +1,142 @@
+/* Dispatch-poster utilities shared across public pages */
+.poster-card {
+  border: 2.5px solid #0B1B2E;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #0B1B2E;
+  background-color: #FFFFFF;
+}
+
+.poster-photo-frame {
+  border: 2.5px solid #0B1B2E;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #0B1B2E;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.sticker-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid #0B1B2E;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  color: #0B1B2E;
+  padding: 4px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.dotted-paper-bg {
+  background-color: #F7F4EE;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='3' cy='3' r='1.35' fill='%230B1B2E' fill-opacity='0.10'/%3E%3C/svg%3E");
+}
+
+.dotted-navy-bg {
+  background-color: #0B1B2E;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Ccircle cx='4' cy='4' r='1.35' fill='%23F7F4EE' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+
+.tilt-left {
+  transform: rotate(-1.5deg);
+}
+
+.tilt-right {
+  transform: rotate(1.5deg);
+}
+
+.poster-press {
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.poster-press:active {
+  transform: translate(2px, 2px);
+}
+
+@keyframes heroEnterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnterUp 320ms ease-out both;
+}
+
+.hero-enter-delay {
+  animation: heroEnterUp 360ms ease-out 90ms both;
+}
+
+@keyframes isoBlockPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.iso-stage-3d {
+  perspective: 1100px;
+}
+
+.iso-stage-plane {
+  transform: rotateX(4deg);
+  transition: transform 240ms ease-out;
+}
+
+.iso-node-pop {
+  animation: isoBlockPop 420ms ease-out both;
+}
+
+.iso-cube-interactive {
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+  cursor: pointer;
+}
+
+.iso-cube-interactive:hover {
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-left,
+  .tilt-right,
+  .iso-stage-plane {
+    transform: none;
+  }
+  .hero-enter,
+  .hero-enter-delay,
+  .iso-node-pop {
+    animation: none;
+  }
+  .iso-cube-interactive:hover {
+    transform: none;
+  }
+}
+
+html.reduce-motion .tilt-left,
+html.reduce-motion .tilt-right,
+html[data-reduce-motion="true"] .tilt-left,
+html[data-reduce-motion="true"] .tilt-right,
+html.reduce-motion .iso-stage-plane,
+html[data-reduce-motion="true"] .iso-stage-plane {
+  transform: none;
+}
+
+html.reduce-motion .hero-enter,
+html.reduce-motion .hero-enter-delay,
+html.reduce-motion .iso-node-pop,
+html[data-reduce-motion="true"] .hero-enter,
+html[data-reduce-motion="true"] .hero-enter-delay,
+html[data-reduce-motion="true"] .iso-node-pop {
+  animation: none !important;
+}
