@@ -38,8 +38,8 @@ export function Organisations() {
         { label: t('nav.organisations') },
       ]}
     >
-      {/* 1. Mist Hero featuring Incident Operations Control Desk */}
-      <section className="border-b-2 border-ink-900 bg-mist py-8 md:py-12">
+      {/* 1. Warm Dotted Paper Hero (Unified with all public pages) */}
+      <section className="dotted-paper-bg border-b-2 border-ink-900 py-8 md:py-12">
         <div className="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="hero-enter space-y-4 lg:col-span-6">
             <span className="sticker-tag bg-amber-tint text-amber-text">

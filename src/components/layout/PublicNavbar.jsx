@@ -26,6 +26,7 @@ export function PublicNavbar() {
     { to: '/citizens', label: t('nav.citizens') },
     { to: '/volunteers', label: t('nav.volunteers') },
     { to: '/organisations', label: t('nav.organisations') },
+    { to: '/about', label: t('nav.about') },
   ];
 
   return (
@@ -76,7 +77,7 @@ export function PublicNavbar() {
                       to={item.to}
                       className={({ isActive }) =>
                         [
-                          'min-h-[44px] inline-flex items-center rounded-control px-3 py-2 text-14 font-semibold no-underline transition-colors',
+                          'min-h-[44px] inline-flex items-center rounded-control px-2.5 xl:px-3 py-2 text-14 font-semibold no-underline transition-colors whitespace-nowrap',
                           isActive
                             ? 'bg-teal text-white'
                             : 'text-paper hover:bg-ink-800 hover:text-white',

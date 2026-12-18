@@ -254,7 +254,34 @@ describe('Phase 1.5 Role Separation and Access Control', () => {
     expect(within(pubNav).getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
     expect(within(pubNav).queryByText(/Track request/i)).not.toBeInTheDocument();
     expect(within(pubNav).queryByText(/Report emergency/i)).not.toBeInTheDocument();
+    const signedInPublicFooter = screen.getByRole('contentinfo');
+    expect(within(signedInPublicFooter).queryByRole('link', { name: 'Sign in' })).toBeNull();
+    expect(within(signedInPublicFooter).queryByRole('link', { name: 'Staff sign-in' })).toBeNull();
+    expect(within(signedInPublicFooter).queryByRole('link', { name: 'Organisations' })).toBeNull();
     unmountPublic();
+  });
+
+  it('2b. Renders minimal operational footer inside signed-in portals without public sign-in or promo columns', async () => {
+    const { unmount: unmountCitizen } = renderAt('/citizen/dashboard', USERS_BY_ROLE.CITIZEN);
+    await screen.findByRole('navigation', { name: /Role navigation/i });
+    const citizenFooter = screen.getByRole('contentinfo');
+    expect(within(citizenFooter).getByText(/For life-threatening emergencies, call 112 first/i)).toBeInTheDocument();
+    expect(within(citizenFooter).getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/citizen/support');
+    expect(within(citizenFooter).queryByRole('link', { name: 'Sign in' })).toBeNull();
+    expect(within(citizenFooter).queryByRole('link', { name: 'Staff sign-in' })).toBeNull();
+    expect(within(citizenFooter).queryByRole('link', { name: 'Organisations' })).toBeNull();
+    expect(within(citizenFooter).queryByRole('link', { name: 'Volunteers' })).toBeNull();
+    expect(within(citizenFooter).queryByRole('link', { name: 'Media credits' })).toBeNull();
+    expect(within(citizenFooter).queryByLabelText('Footer display language')).toBeNull();
+    unmountCitizen();
+
+    renderAt('/volunteer/dashboard', USERS_BY_ROLE.VOLUNTEER);
+    await screen.findByRole('navigation', { name: /Role navigation/i });
+    const volFooter = screen.getByRole('contentinfo');
+    expect(within(volFooter).getByText(/For life-threatening emergencies, call 112 first/i)).toBeInTheDocument();
+    expect(within(volFooter).queryByRole('link', { name: 'Support' })).toBeNull();
+    expect(within(volFooter).queryByRole('link', { name: 'Sign in' })).toBeNull();
+    expect(within(volFooter).queryByRole('link', { name: 'Organisations' })).toBeNull();
   });
 
   it('3. Verifies complete permission matrix and status-transition ownership', async () => {

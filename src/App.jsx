@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { HelplineProvider } from './context/HelplineContext';
+import { SiteAssistant } from './components/assistant/SiteAssistant';
 import { Loader } from './components/common/Loader';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { PublicLayout } from './components/layout/PublicLayout';
@@ -269,6 +270,7 @@ export function AppRoutes() {
       />
       </Routes>
       </Suspense>
+      <SiteAssistant />
     </HelplineProvider>
   );
 }

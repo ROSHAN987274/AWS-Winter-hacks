@@ -309,7 +309,11 @@ export function CitizenDashboard() {
                 ))}
                 <div className="flex justify-between py-2">
                   <dt className="text-text-secondary">Citizen desk email</dt>
-                  <dd className="font-mono text-ink-900">desk@resqlink.in</dd>
+                  <dd className="font-mono text-ink-900">
+                    <a href="mailto:desk@resqlink.in" className="underline hover:text-rescue-red-text">
+                      desk@resqlink.in
+                    </a>
+                  </dd>
                 </div>
               </dl>
               <div className="mt-3 border-t border-border pt-3">

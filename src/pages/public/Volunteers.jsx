@@ -44,28 +44,28 @@ export function Volunteers() {
         { label: t('nav.volunteers') },
       ]}
     >
-      {/* 1. Navy Dotted Hero (Distinct from Citizens white hero) */}
-      <section className="dotted-navy-bg border-b-2 border-ink-800 py-8 text-white md:py-12">
+      {/* 1. Warm Dotted Paper Hero (Unified with all public pages) */}
+      <section className="dotted-paper-bg border-b-2 border-ink-900 py-8 md:py-12">
         <div className="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="hero-enter space-y-4 lg:col-span-6">
-            <span className="sticker-tag bg-teal text-white">Verified Field Responders</span>
-            <h1 className="font-heading text-40 font-extrabold leading-tight text-white md:text-56">
+            <span className="sticker-tag bg-teal-tint text-teal-text">Verified Field Responders</span>
+            <h1 className="font-heading text-40 font-extrabold leading-tight text-ink-900 md:text-56">
               {t('volunteersPage.titlePrefix')}{' '}
-              <span className="text-gradient-sea-on-dark">{t('volunteersPage.titleGrad')}</span>
+              <span className="text-gradient-sea">{t('volunteersPage.titleGrad')}</span>
             </h1>
-            <p className="text-18 font-medium text-paper">{t('volunteersPage.sub')}</p>
+            <p className="text-18 font-medium text-ink-700">{t('volunteersPage.sub')}</p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to="/register?role=VOLUNTEER"
-                className="poster-press inline-flex min-h-[56px] items-center gap-2 rounded-control border-2 border-white bg-teal px-7 py-3.5 text-18 font-bold text-white no-underline hover:bg-teal-text"
+                className="poster-press inline-flex min-h-[56px] items-center gap-2 rounded-control border-2 border-ink-900 bg-teal px-7 py-3.5 text-18 font-bold text-white shadow-hard no-underline hover:bg-teal-text"
               >
                 <span>{t('landing.pathVolunteerCta')}</span>
                 <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
               </Link>
               <Link
                 to="/login"
-                className="poster-press inline-flex min-h-[56px] items-center rounded-control border-2 border-ink-700 bg-ink-800 px-6 py-3.5 text-16 font-semibold text-white no-underline hover:bg-ink-700"
+                className="poster-press inline-flex min-h-[56px] items-center rounded-control border-2 border-ink-900 bg-white px-6 py-3.5 text-16 font-bold text-ink-900 shadow-hard no-underline hover:bg-sand"
               >
                 {t('nav.signIn')}
               </Link>

@@ -35,22 +35,24 @@ export function Citizens() {
   const stories = [
     {
       id: 'c1',
-      location: 'Velachery, Chennai',
-      line: 'Water-level details brought an evacuation boat before nightfall.',
-      name: 'Ananya Krishnan',
+      badge: 'Chennai · 2015 & Dec 2023',
+      title: t('story.1.title'),
+      line: t('story.1.quote'),
+      source: t('story.1.role'),
     },
     {
       id: 'c2',
-      location: 'Adyar, Chennai',
-      summaryTag: 'Medical ride',
-      line: 'Dialysis transport stayed tracked across flooded arterial lanes.',
-      name: 'Ramesh Subramanian',
+      badge: 'Kerala · August 2018',
+      title: t('story.2.title'),
+      line: t('story.2.quote'),
+      source: t('story.2.role'),
     },
     {
       id: 'c3',
-      location: 'Tambaram East, Chennai',
-      line: 'Twelve families received clean water crates within two hours.',
-      name: 'Fatima Begum',
+      badge: 'India Floods · 2015–2023',
+      title: t('story.3.title'),
+      line: t('story.3.quote'),
+      source: t('story.3.role'),
     },
   ];
 
@@ -61,8 +63,8 @@ export function Citizens() {
         { label: t('nav.citizens') },
       ]}
     >
-      {/* 1. Split Hero */}
-      <section className="border-b-2 border-ink-900 bg-white py-8 md:py-12">
+      {/* 1. Unified Dotted Paper Hero */}
+      <section className="dotted-paper-bg border-b-2 border-ink-900 py-8 md:py-12">
         <div className="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="hero-enter space-y-4 lg:col-span-6">
             <EmergencyCallPill />
@@ -129,27 +131,33 @@ export function Citizens() {
         </div>
       </section>
 
-      {/* 3. Tagged Sample Stories (No real-person photos, <= 12 words each) */}
+      {/* 3. Real Documented Community Disaster Coordination Cases */}
       <section className="bg-sand py-10">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-heading text-28 font-extrabold text-ink-900">
-              {t('budget.sectionHeading.stories')}
-            </h2>
-            <span className="sticker-tag bg-sun text-ink-900">Sample story</span>
+            <div>
+              <h2 className="font-heading text-28 font-extrabold text-ink-900">
+                {t('budget.sectionHeading.stories')}
+              </h2>
+              <p className="mt-1 text-16 text-ink-700">{t('landing.storiesSub')}</p>
+            </div>
+            <span className="sticker-tag bg-leaf-tint text-leaf-text">{t('landing.sampleChip')}</span>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {stories.map((story) => (
               <article key={story.id} className="poster-card flex flex-col justify-between bg-white p-5">
                 <div>
-                  <span className="sticker-tag bg-sun-tint text-sun-text">Sample story</span>
-                  <p className="mt-3 text-16 font-bold leading-snug text-ink-900">
-                    &ldquo;{story.line}&rdquo;
+                  <span className="sticker-tag bg-sky-tint text-sky-text">{story.badge}</span>
+                  <h3 className="mt-3 font-heading text-18 font-extrabold text-ink-900">
+                    {story.title}
+                  </h3>
+                  <p className="mt-2 text-16 leading-snug text-ink-700">
+                    {story.line}
                   </p>
                 </div>
-                <p className="mt-4 font-mono text-14 text-ink-500">
-                  {story.name} &middot; {story.location}
+                <p className="mt-4 border-t border-ink-200 pt-3 font-mono text-14 text-ink-500">
+                  {story.source}
                 </p>
               </article>
             ))}

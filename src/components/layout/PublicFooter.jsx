@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Flame, Phone, Truck } from 'lucide-react';
 import { useHelplineCall } from '../../context/HelplineContext';
+import { useAuth } from '../../hooks/useAuth';
 import { useTranslation } from '../../hooks/useTranslation';
 import { HELPLINES, LANGUAGES } from '../../utils/constants';
+import { PortalFooter } from './Footer';
 
 const HELPLINE_ICONS = {
   '112': Phone,
@@ -11,8 +13,13 @@ const HELPLINE_ICONS = {
 };
 
 export function PublicFooter() {
+  const { isAuthenticated } = useAuth();
   const { t, language, setLanguage } = useTranslation();
   const { requestCall } = useHelplineCall();
+
+  if (isAuthenticated) {
+    return <PortalFooter />;
+  }
 
   return (
     <footer className="border-t-2 border-ink-800 bg-ink-900 text-paper">
@@ -110,14 +117,9 @@ export function PublicFooter() {
 
           <div className="space-y-3 md:col-span-3">
             <h2 className="font-mono text-14 font-semibold uppercase tracking-wider text-teal-tint">
-              {t('footer.aboutLink')}
+              Credits &amp; desk
             </h2>
             <ul className="space-y-2.5 text-14">
-              <li>
-                <Link to="/about" className="text-paper hover:text-white">
-                  {t('nav.about')}
-                </Link>
-              </li>
               <li>
                 <Link to="/credits" className="text-paper hover:text-white">
                   {t('footer.creditsLink')}
