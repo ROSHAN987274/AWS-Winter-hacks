@@ -1,0 +1,175 @@
+/* Accessible navy-ink dark mode (custom ResQLink tokens only, zero gradients/default Tailwind classes) */
+html[data-theme='dark'],
+html[data-theme='dark'] body {
+  background-color: #07121F;
+  color: #F4F1EA;
+}
+
+html[data-theme='dark'] .bg-paper,
+html[data-theme='dark'] .bg-paper-200,
+html[data-theme='dark'] .bg-sand,
+html[data-theme='dark'] .bg-surface-muted,
+html[data-theme='dark'] nav[aria-label='Breadcrumb'] {
+  background-color: #0B1828;
+}
+
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-surface {
+  background-color: #102136;
+}
+
+html[data-theme='dark'] .bg-mist {
+  background-color: #0D1C2E;
+}
+
+html[data-theme='dark'] .bg-ink-100 {
+  background-color: #162B45;
+}
+
+html[data-theme='dark'] .dotted-paper-bg {
+  background-color: #081524;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='3' cy='3' r='1.35' fill='%23F7F4EE' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+
+/* Text tokens on dark backgrounds (WCAG AA compliant) */
+html[data-theme='dark'] .text-ink-900,
+html[data-theme='dark'] .text-text-primary {
+  color: #F4F1EA;
+}
+
+html[data-theme='dark'] .text-ink-700,
+html[data-theme='dark'] .text-ink-500,
+html[data-theme='dark'] .text-text-secondary,
+html[data-theme='dark'] .text-text-muted {
+  color: #C7D1DF;
+}
+
+/* Semantic surface tints in dark mode */
+html[data-theme='dark'] .bg-sky-tint {
+  background-color: #102C42;
+}
+html[data-theme='dark'] .text-sky-text {
+  color: #93D2FA;
+}
+
+html[data-theme='dark'] .bg-teal-tint {
+  background-color: #0F2E33;
+}
+html[data-theme='dark'] .text-teal-text {
+  color: #7CE0D3;
+}
+
+html[data-theme='dark'] .bg-amber-tint {
+  background-color: #36210C;
+}
+html[data-theme='dark'] .text-amber-text {
+  color: #FFB273;
+}
+
+html[data-theme='dark'] .bg-sun-tint {
+  background-color: #342A08;
+}
+html[data-theme='dark'] .text-sun-text {
+  color: #FFE066;
+}
+
+html[data-theme='dark'] .bg-leaf-tint,
+html[data-theme='dark'] .bg-signal-normal-bg {
+  background-color: #103220;
+}
+html[data-theme='dark'] .text-leaf-text,
+html[data-theme='dark'] .text-signal-normal-text {
+  color: #84E2AE;
+}
+
+html[data-theme='dark'] .bg-rescue-red-tint,
+html[data-theme='dark'] .bg-signal-critical-bg {
+  background-color: #3A1219;
+}
+html[data-theme='dark'] .text-rescue-red-text,
+html[data-theme='dark'] .text-signal-critical-text {
+  color: #FF9EAA;
+}
+
+/* Borders, dispatch poster cards & photo frames */
+html[data-theme='dark'] .border-ink-900,
+html[data-theme='dark'] .border-ink-200,
+html[data-theme='dark'] .border-border,
+html[data-theme='dark'] .border-border-input {
+  border-color: #3B5577;
+}
+
+html[data-theme='dark'] .divide-ink-200 > :not([hidden]) ~ :not([hidden]),
+html[data-theme='dark'] .divide-border > :not([hidden]) ~ :not([hidden]) {
+  border-color: #29415F;
+}
+
+html[data-theme='dark'] .poster-card,
+html[data-theme='dark'] .poster-photo-frame {
+  border-color: #466389;
+  box-shadow: 4px 4px 0 #040A12;
+  background-color: #102136;
+}
+
+html[data-theme='dark'] .poster-photo-frame figcaption.bg-white {
+  background-color: #102136;
+  color: #F4F1EA;
+  border-top-color: #466389;
+}
+
+html[data-theme='dark'] .sticker-tag {
+  border-color: #466389;
+  background-color: #142A45;
+  color: #F4F1EA;
+}
+
+/* Ensure crisp buttons & form inputs in dark mode */
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  background-color: #0B1828;
+  color: #F4F1EA;
+  border-color: #466389;
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: #8CA0B8;
+}
+
+/* Invert black/white shadows gently for hard controls in dark mode */
+html[data-theme='dark'] .shadow-hard {
+  box-shadow: 4px 4px 0 #040A12;
+}
+
+html[data-theme='dark'] .shadow-hard-lg {
+  box-shadow: 6px 6px 0 #040A12;
+}
+
+/* Keep solid dark ink bands distinct from lighter dark cards */
+html[data-theme='dark'] .bg-ink-900 {
+  background-color: #0B1B2E;
+}
+
+html[data-theme='dark'] .bg-ink-900.text-white,
+html[data-theme='dark'] button.bg-ink-900,
+html[data-theme='dark'] a.bg-ink-900 {
+  background-color: #1C3554;
+  color: #FFFFFF;
+}
+
+html[data-theme='dark'] .bg-rescue-red,
+html[data-theme='dark'] .bg-signal-critical {
+  background-color: #D7263D;
+  color: #FFFFFF;
+}
+
+html[data-theme='dark'] .bg-white.text-ink-900 {
+  color: #F4F1EA;
+}
+
+html[data-theme='dark'] .hover\:bg-sand:hover,
+html[data-theme='dark'] .hover\:bg-paper:hover,
+html[data-theme='dark'] .hover\:bg-paper-200:hover {
+  background-color: #18304D;
+}

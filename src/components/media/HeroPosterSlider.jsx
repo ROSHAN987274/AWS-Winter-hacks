@@ -65,13 +65,13 @@ export function HeroPosterSlider({ intervalMs = 3000, items = null }) {
             key={current.id}
             src={posterSrc}
             srcSet={current.isAnimated ? undefined : current.srcSet}
-            sizes="(max-width: 1024px) 100vw, 560px"
+            sizes="(max-width: 1024px) 100vw, 640px"
             alt={current.alt}
             width={current.width}
             height={current.height}
             loading="eager"
             decoding="async"
-            className="hero-enter h-full w-full object-cover"
+            className="hero-enter h-full w-full object-cover contrast-[1.04] saturate-[1.06]"
           />
 
           <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">

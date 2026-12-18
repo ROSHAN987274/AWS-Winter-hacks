@@ -280,7 +280,7 @@ export function Register() {
                   </fieldset>
 
                   <div className="flex flex-wrap items-center gap-4 border-t border-border pt-5">
-                    <Button type="submit" variant="primary" loading={submitting}>
+                    <Button type="submit" variant="navy" loading={submitting}>
                       {t('nav.createAccount')}
                     </Button>
                     <Link
@@ -320,7 +320,7 @@ export function Register() {
                   />
 
                   <div className="flex flex-wrap items-center gap-4">
-                    <Button type="submit" variant="primary" loading={submitting}>
+                    <Button type="submit" variant="navy" loading={submitting}>
                       Verify email and continue
                     </Button>
                     <button

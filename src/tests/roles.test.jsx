@@ -157,20 +157,12 @@ describe('Phase 1.5 Role Separation and Access Control', () => {
           expect(screen.getByText(/Authorised staff only/i)).toBeInTheDocument();
         } else if (expected.startsWith('403:')) {
           const ownTag = expected.split(':')[1];
-          const expectedTag = translate(
-            actor.user?.preferredLanguage || 'en',
-            `portal.${ownTag}`,
-            ownTag
-          );
+          const expectedTag = translate('en', `portal.${ownTag}`, ownTag);
           await screen.findByRole('heading', { name: /You do not have access to this page/i });
           expect(screen.getAllByText(expectedTag).length).toBeGreaterThan(0);
         } else if (expected.startsWith('ALLOW:')) {
           const ownTag = expected.split(':')[1];
-          const expectedTag = translate(
-            actor.user?.preferredLanguage || 'en',
-            `portal.${ownTag}`,
-            ownTag
-          );
+          const expectedTag = translate('en', `portal.${ownTag}`, ownTag);
           await waitFor(() => {
             expect(screen.getAllByText(expectedTag).length).toBeGreaterThan(0);
           });
@@ -238,11 +230,7 @@ describe('Phase 1.5 Role Separation and Access Control', () => {
         }))
       ).toEqual(
         expectedItems.map((item) => ({
-          label: translate(
-            user.preferredLanguage || 'en',
-            `navItem.${item.label}`,
-            item.label
-          ),
+          label: translate('en', `navItem.${item.label}`, item.label),
           href: item.to,
         }))
       );

@@ -19,6 +19,7 @@ import App from './App';
 import './index.css';
 import './styles/text-gradient.css';
 import './styles/public-pages.css';
+import './styles/dark-theme.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -21,7 +21,7 @@ export function PublicFooter() {
           <div className="space-y-4 md:col-span-4">
             <div className="flex items-center gap-3">
               <img
-                src="/logo.svg"
+                src={`${import.meta.env.BASE_URL}logo.svg`}
                 alt="ResQLink mark"
                 width={32}
                 height={32}

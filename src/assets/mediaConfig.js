@@ -1,3 +1,15 @@
+const withBase = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
+const withBaseSrcSet = (srcSet) =>
+  srcSet
+    .split(',')
+    .map((entry) => {
+      const [path, descriptor] = entry.trim().split(/\s+/, 2);
+      return `${withBase(path)} ${descriptor}`;
+    })
+    .join(', ');
+
 export const DISASTER_ACCENTS = {
   flood: {
     key: 'flood',
@@ -62,10 +74,11 @@ export const DISASTER_MEDIA = [
     type: 'flood',
     categoryCode: 'FLOOD_RESCUE',
     isAnimated: false,
-    src: '/images/Disasters/optimised/flood-town-aerial-800w.webp',
-    poster: '/images/Disasters/optimised/flood-town-aerial-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/flood-town-aerial-480w.webp 480w, /images/Disasters/optimised/flood-town-aerial-800w.webp 800w, /images/Disasters/optimised/flood-town-aerial-1200w.webp 1200w',
+    src: withBase('/images/Disasters/optimised/flood-town-aerial-1200w.webp'),
+    poster: withBase('/images/Disasters/optimised/flood-town-aerial-800w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/flood-town-aerial-480w.webp 480w, /images/Disasters/optimised/flood-town-aerial-800w.webp 800w, /images/Disasters/optimised/flood-town-aerial-1200w.webp 1200w'
+    ),
     width: 1200,
     height: 799,
     alt: 'Aerial view of muddy river floodwater cutting through residential streets lined with trees and houses',
@@ -79,10 +92,11 @@ export const DISASTER_MEDIA = [
     type: 'landslide',
     categoryCode: 'OTHER',
     isAnimated: false,
-    src: '/images/Disasters/optimised/rescue-wading-800w.webp',
-    poster: '/images/Disasters/optimised/rescue-wading-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/rescue-wading-480w.webp 480w, /images/Disasters/optimised/rescue-wading-800w.webp 540w',
+    src: withBase('/images/Disasters/optimised/rescue-wading-800w.webp'),
+    poster: withBase('/images/Disasters/optimised/rescue-wading-480w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/rescue-wading-480w.webp 480w, /images/Disasters/optimised/rescue-wading-800w.webp 540w'
+    ),
     width: 540,
     height: 360,
     alt: 'Responders in orange gear and helmets wading through muddy debris flow and fallen branches',
@@ -96,10 +110,11 @@ export const DISASTER_MEDIA = [
     type: 'fire',
     categoryCode: 'FIRE',
     isAnimated: false,
-    src: '/images/Disasters/optimised/fire-response-800w.webp',
-    poster: '/images/Disasters/optimised/fire-response-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/fire-response-480w.webp 480w, /images/Disasters/optimised/fire-response-800w.webp 800w, /images/Disasters/optimised/fire-response-1200w.webp 1200w',
+    src: withBase('/images/Disasters/optimised/fire-response-1200w.webp'),
+    poster: withBase('/images/Disasters/optimised/fire-response-800w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/fire-response-480w.webp 480w, /images/Disasters/optimised/fire-response-800w.webp 800w, /images/Disasters/optimised/fire-response-1200w.webp 1200w'
+    ),
     width: 1200,
     height: 800,
     alt: 'Firefighters deploying heavy water hoses beside an emergency fire truck during hazard response drill',
@@ -113,10 +128,11 @@ export const DISASTER_MEDIA = [
     type: 'cyclone',
     categoryCode: 'SHELTER',
     isAnimated: false,
-    src: '/images/Disasters/optimised/coastal-storm-800w.webp',
-    poster: '/images/Disasters/optimised/coastal-storm-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/coastal-storm-480w.webp 480w, /images/Disasters/optimised/coastal-storm-800w.webp 800w, /images/Disasters/optimised/coastal-storm-1200w.webp 1200w',
+    src: withBase('/images/Disasters/optimised/coastal-storm-1200w.webp'),
+    poster: withBase('/images/Disasters/optimised/coastal-storm-800w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/coastal-storm-480w.webp 480w, /images/Disasters/optimised/coastal-storm-800w.webp 800w, /images/Disasters/optimised/coastal-storm-1200w.webp 1200w'
+    ),
     width: 1200,
     height: 802,
     alt: 'Aerial coastal view showing damaged rooftops and scattered debris beside an ocean shoreline',
@@ -130,10 +146,11 @@ export const DISASTER_MEDIA = [
     type: 'rescue',
     categoryCode: 'FOOD',
     isAnimated: false,
-    src: '/images/Disasters/optimised/relief-supplies-800w.webp',
-    poster: '/images/Disasters/optimised/relief-supplies-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/relief-supplies-480w.webp 480w, /images/Disasters/optimised/relief-supplies-800w.webp 800w, /images/Disasters/optimised/relief-supplies-1200w.webp 1200w',
+    src: withBase('/images/Disasters/optimised/relief-supplies-1200w.webp'),
+    poster: withBase('/images/Disasters/optimised/relief-supplies-800w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/relief-supplies-480w.webp 480w, /images/Disasters/optimised/relief-supplies-800w.webp 800w, /images/Disasters/optimised/relief-supplies-1200w.webp 1200w'
+    ),
     width: 1200,
     height: 799,
     alt: 'Volunteers unloading bottled drinking water and packed meal boxes from a relief pickup truck',
@@ -147,10 +164,11 @@ export const DISASTER_MEDIA = [
     type: 'landslide',
     categoryCode: 'OTHER',
     isAnimated: false,
-    src: '/images/Disasters/optimised/collapse-rubble-800w.webp',
-    poster: '/images/Disasters/optimised/collapse-rubble-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/collapse-rubble-480w.webp 480w, /images/Disasters/optimised/collapse-rubble-800w.webp 800w, /images/Disasters/optimised/collapse-rubble-1200w.webp 1200w',
+    src: withBase('/images/Disasters/optimised/collapse-rubble-1200w.webp'),
+    poster: withBase('/images/Disasters/optimised/collapse-rubble-800w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/collapse-rubble-480w.webp 480w, /images/Disasters/optimised/collapse-rubble-800w.webp 800w, /images/Disasters/optimised/collapse-rubble-1200w.webp 1200w'
+    ),
     width: 1200,
     height: 800,
     alt: 'Multi-storey concrete building heavily damaged with fallen masonry in front of snow-dusted hills',
@@ -164,10 +182,11 @@ export const DISASTER_MEDIA = [
     type: 'rescue',
     categoryCode: 'OTHER',
     isAnimated: false,
-    src: '/images/Disasters/optimised/command-desk-800w.webp',
-    poster: '/images/Disasters/optimised/command-desk-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/command-desk-480w.webp 480w, /images/Disasters/optimised/command-desk-800w.webp 800w, /images/Disasters/optimised/command-desk-1200w.webp 1012w',
+    src: withBase('/images/Disasters/optimised/command-desk-1200w.webp'),
+    poster: withBase('/images/Disasters/optimised/command-desk-800w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/command-desk-480w.webp 480w, /images/Disasters/optimised/command-desk-800w.webp 800w, /images/Disasters/optimised/command-desk-1200w.webp 1012w'
+    ),
     width: 1012,
     height: 675,
     alt: 'Coordinators seated at multi-monitor desks facing a wide emergency monitoring wall',
@@ -181,10 +200,11 @@ export const DISASTER_MEDIA = [
     type: 'flood',
     categoryCode: 'FLOOD_RESCUE',
     isAnimated: false,
-    src: '/images/Disasters/optimised/flood-boat-relief-800w.webp',
-    poster: '/images/Disasters/optimised/flood-boat-relief-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/flood-boat-relief-480w.webp 480w, /images/Disasters/optimised/flood-boat-relief-800w.webp 800w, /images/Disasters/optimised/flood-boat-relief-1200w.webp 1200w',
+    src: withBase('/images/Disasters/optimised/flood-boat-relief-1200w.webp'),
+    poster: withBase('/images/Disasters/optimised/flood-boat-relief-800w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/flood-boat-relief-480w.webp 480w, /images/Disasters/optimised/flood-boat-relief-800w.webp 800w, /images/Disasters/optimised/flood-boat-relief-1200w.webp 1200w'
+    ),
     width: 1200,
     height: 665,
     alt: 'Relief boat carrying residents across a flooded residential street in Chennai in November 2015',
@@ -198,10 +218,11 @@ export const DISASTER_MEDIA = [
     type: 'cyclone',
     categoryCode: 'SHELTER',
     isAnimated: false,
-    src: '/images/Disasters/optimised/cyclone-orbital-800w.webp',
-    poster: '/images/Disasters/optimised/cyclone-orbital-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/cyclone-orbital-480w.webp 480w, /images/Disasters/optimised/cyclone-orbital-800w.webp 800w, /images/Disasters/optimised/cyclone-orbital-1200w.webp 1200w',
+    src: withBase('/images/Disasters/optimised/cyclone-orbital-1200w.webp'),
+    poster: withBase('/images/Disasters/optimised/cyclone-orbital-800w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/cyclone-orbital-480w.webp 480w, /images/Disasters/optimised/cyclone-orbital-800w.webp 800w, /images/Disasters/optimised/cyclone-orbital-1200w.webp 1200w'
+    ),
     width: 1200,
     height: 793,
     alt: 'Orbital view of a rotating cyclone storm eye and spiral cloud bands over coastal ocean waters in 2004',
@@ -215,10 +236,11 @@ export const DISASTER_MEDIA = [
     type: 'rescue',
     categoryCode: 'TRANSPORTATION',
     isAnimated: false,
-    src: '/images/Disasters/optimised/ndrf-rescue-boat-800w.webp',
-    poster: '/images/Disasters/optimised/ndrf-rescue-boat-480w.webp',
-    srcSet:
-      '/images/Disasters/optimised/ndrf-rescue-boat-480w.webp 480w, /images/Disasters/optimised/ndrf-rescue-boat-800w.webp 600w',
+    src: withBase('/images/Disasters/optimised/ndrf-rescue-boat-800w.webp'),
+    poster: withBase('/images/Disasters/optimised/ndrf-rescue-boat-480w.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/ndrf-rescue-boat-480w.webp 480w, /images/Disasters/optimised/ndrf-rescue-boat-800w.webp 600w'
+    ),
     width: 600,
     height: 400,
     alt: 'Rescue crew in orange life jackets preparing an inflatable rescue boat along a flooded river bank in Karnataka',
@@ -232,14 +254,112 @@ export const DISASTER_MEDIA = [
     type: 'flood',
     categoryCode: 'FLOOD_RESCUE',
     isAnimated: true,
-    src: '/images/Disasters/optimised/flood-river-clip.gif',
-    poster: '/images/Disasters/optimised/flood-river-poster.webp',
-    srcSet: '/images/Disasters/optimised/flood-river-poster.webp 640w',
+    src: withBase('/images/Disasters/optimised/flood-river-clip.gif'),
+    poster: withBase('/images/Disasters/optimised/flood-river-poster.webp'),
+    srcSet: withBaseSrcSet(
+      '/images/Disasters/optimised/flood-river-poster.webp 640w'
+    ),
     width: 640,
     height: 360,
     alt: 'Aerial animated view of a fast-flowing muddy river overflowing onto a hillside road beside houses',
     captionKey: 'media.floodRiver.caption',
     source: 'User-supplied asset (3.gif)',
+    licence: 'NEEDS CONFIRMATION',
+    attributionRequired: 'Confirm before launch',
+  },
+  {
+    id: 'rescue-raft-street',
+    type: 'rescue',
+    categoryCode: 'FLOOD_RESCUE',
+    isAnimated: false,
+    src: withBase('/images/Disasters/optimised/324.jpeg'),
+    poster: withBase('/images/Disasters/optimised/324.jpeg'),
+    srcSet: withBaseSrcSet('/images/Disasters/optimised/324.jpeg 554w'),
+    width: 554,
+    height: 554,
+    alt: 'Responders in orange life vests and helmets guiding an inflatable rescue raft down a flooded residential street',
+    captionKey: 'media.rescueRaft.caption',
+    source: 'User-supplied asset (optimised/324.jpeg)',
+    licence: 'NEEDS CONFIRMATION',
+    attributionRequired: 'Confirm before launch',
+  },
+  {
+    id: 'flood-cars-submerged',
+    type: 'flood',
+    categoryCode: 'FLOOD_RESCUE',
+    isAnimated: false,
+    src: withBase('/images/Disasters/optimised/3242.jpeg'),
+    poster: withBase('/images/Disasters/optimised/3242.jpeg'),
+    srcSet: withBaseSrcSet('/images/Disasters/optimised/3242.jpeg 678w'),
+    width: 678,
+    height: 452,
+    alt: 'Vehicles partially submerged along a rain-swollen flooded city avenue',
+    captionKey: 'media.floodCars.caption',
+    source: 'User-supplied asset (optimised/3242.jpeg)',
+    licence: 'NEEDS CONFIRMATION',
+    attributionRequired: 'Confirm before launch',
+  },
+  {
+    id: 'landslide-valley-river',
+    type: 'landslide',
+    categoryCode: 'OTHER',
+    isAnimated: false,
+    src: withBase('/images/Disasters/optimised/24352.jpeg'),
+    poster: withBase('/images/Disasters/optimised/24352.jpeg'),
+    srcSet: withBaseSrcSet('/images/Disasters/optimised/24352.jpeg 694w'),
+    width: 694,
+    height: 392,
+    alt: 'Aerial valley view showing eroded mud banks and riverside buildings beside a fast-flowing mountain river',
+    captionKey: 'media.landslideValley.caption',
+    source: 'User-supplied asset (optimised/24352.jpeg)',
+    licence: 'NEEDS CONFIRMATION',
+    attributionRequired: 'Confirm before launch',
+  },
+  {
+    id: 'collapse-bridge-ramp',
+    type: 'landslide',
+    categoryCode: 'TRANSPORTATION',
+    isAnimated: false,
+    src: withBase('/images/Disasters/optimised/2345.jpeg'),
+    poster: withBase('/images/Disasters/optimised/2345.jpeg'),
+    srcSet: withBaseSrcSet('/images/Disasters/optimised/2345.jpeg 678w'),
+    width: 678,
+    height: 452,
+    alt: 'Damaged concrete overpass ramp resting against embankment foliage',
+    captionKey: 'media.collapseBridge.caption',
+    source: 'User-supplied asset (optimised/2345.jpeg)',
+    licence: 'NEEDS CONFIRMATION',
+    attributionRequired: 'Confirm before launch',
+  },
+  {
+    id: 'collapse-building-facade',
+    type: 'landslide',
+    categoryCode: 'SHELTER',
+    isAnimated: false,
+    src: withBase('/images/Disasters/optimised/4243.jpeg'),
+    poster: withBase('/images/Disasters/optimised/4243.jpeg'),
+    srcSet: withBaseSrcSet('/images/Disasters/optimised/4243.jpeg 713w'),
+    width: 713,
+    height: 429,
+    alt: 'Damaged multi-storey building facade with tilted columns and concrete debris along street frontage',
+    captionKey: 'media.collapseBuilding.caption',
+    source: 'User-supplied asset (optimised/4243.jpeg)',
+    licence: 'NEEDS CONFIRMATION',
+    attributionRequired: 'Confirm before launch',
+  },
+  {
+    id: 'fire-haze-street',
+    type: 'fire',
+    categoryCode: 'FIRE',
+    isAnimated: false,
+    src: withBase('/images/Disasters/optimised/2344.jpeg'),
+    poster: withBase('/images/Disasters/optimised/2344.jpeg'),
+    srcSet: withBaseSrcSet('/images/Disasters/optimised/2344.jpeg 608w'),
+    width: 608,
+    height: 328,
+    alt: 'Pedestrians moving along a narrow urban lane shrouded in thick smoke haze',
+    captionKey: 'media.fireHaze.caption',
+    source: 'User-supplied asset (optimised/2344.jpeg)',
     licence: 'NEEDS CONFIRMATION',
     attributionRequired: 'Confirm before launch',
   },
@@ -287,6 +407,11 @@ export const EXCLUDED_MEDIA = [
     path: 'public/images/Disasters/238924.jpg',
     reason: 'Excluded: shows a child passenger sitting inside a flooded street rescue boat.',
     actionRecommended: 'Delete manually to comply with the no-children-in-danger policy.',
+  },
+  {
+    path: 'public/images/Disasters/optimised/23.jpeg',
+    reason: 'Excluded: shows an injured child covered in mud/debris on a stretcher.',
+    actionRecommended: 'Delete manually to comply with the no-children-in-danger and no-casualty policy.',
   },
 ];
 

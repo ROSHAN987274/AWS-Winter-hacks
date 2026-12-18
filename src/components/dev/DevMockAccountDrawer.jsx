@@ -10,7 +10,7 @@ export default function DevMockAccountDrawer({ portalKind = 'public', onPrefill 
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
-  if (!import.meta.env.DEV || import.meta.env.VITE_USE_MOCKS !== 'true') {
+  if (!import.meta.env.DEV || import.meta.env.VITE_USE_MOCKS === 'false') {
     return null;
   }
 
@@ -23,7 +23,7 @@ export default function DevMockAccountDrawer({ portalKind = 'public', onPrefill 
   };
 
   return (
-    <div className="fixed bottom-3 left-3 z-40">
+    <div className="fixed bottom-3 right-3 z-40">
       {!open ? (
         <button
           type="button"

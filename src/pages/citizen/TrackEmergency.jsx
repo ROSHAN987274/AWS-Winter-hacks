@@ -88,7 +88,7 @@ export function TrackEmergency() {
                 inputClassName="font-mono uppercase"
               />
             </div>
-            <Button type="submit" variant="primary">
+            <Button type="submit" variant="navy">
               {t('track.openBtn')}
             </Button>
           </form>

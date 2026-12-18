@@ -25,7 +25,7 @@
     background-color: var(--color-paper);
     color: var(--color-ink-900);
     font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Noto Sans Tamil", "Noto Sans Devanagari", sans-serif;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   html.text-scale-lg {

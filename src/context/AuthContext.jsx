@@ -21,9 +21,6 @@ export function AuthProvider({ children }) {
     try {
       const current = await authService.getCurrentUser();
       setUser(current);
-      if (current?.preferredLanguage) {
-        setLanguage(current.preferredLanguage);
-      }
       return current;
     } finally {
       setLoading(false);
@@ -35,9 +32,6 @@ export function AuthProvider({ children }) {
     performFullReset();
     const signedInUser = await authService.signIn(credentials);
     setUser(signedInUser);
-    if (signedInUser?.preferredLanguage) {
-      setLanguage(signedInUser.preferredLanguage);
-    }
     return signedInUser;
   }, [performFullReset]);
 

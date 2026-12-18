@@ -34,7 +34,7 @@ export function PublicNavbar() {
         <div className="mx-auto flex max-w-site items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-3 text-white no-underline">
             <img
-              src="/logo.svg"
+              src={`${import.meta.env.BASE_URL}logo.svg`}
               alt="ResQLink mark"
               width={36}
               height={36}

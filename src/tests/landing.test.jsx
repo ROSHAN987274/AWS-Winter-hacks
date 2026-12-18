@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AuthProvider } from '../context/AuthContext';
+import { ThemeProvider } from '../context/ThemeContext';
 import { AppRoutes } from '../App';
 import { HOME_SHOWCASE_IDS, HERO_SLIDE_IDS } from '../assets/mediaConfig';
 import { Home } from '../pages/public/Home';
@@ -12,19 +13,23 @@ import { clearAllClientSessionData } from '../services/sessionCleanup';
 
 function renderHome() {
   return render(
-    <AuthProvider>
-      <MemoryRouter initialEntries={['/']}>
-        <Home />
-      </MemoryRouter>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <MemoryRouter initialEntries={['/']}>
+          <Home />
+        </MemoryRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
 describe('Home Page (Auto-Sliding 7-Photo Hero & Zero Repeats)', () => {
   beforeEach(() => {
     clearAllClientSessionData();
-    document.documentElement.classList.remove('reduce-motion');
-    document.documentElement.removeAttribute('data-reduce-motion');
+    window.localStorage.removeItem('resqlink_theme_mode');
+    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.removeAttribute('data-theme-mode');
+    document.documentElement.classList.remove('theme-dark');
   });
 
   it('keeps Hero slides and lower showcase photos strictly non-repeating and removes overlay pause button', async () => {
@@ -60,7 +65,7 @@ describe('Home Page (Auto-Sliding 7-Photo Hero & Zero Repeats)', () => {
     expect(medLink).toHaveAttribute('href', '/citizen/report?category=MEDICAL');
   });
 
-  it('supports HeroPosterSlider stepping, Reduce motion data attribute, and footer credits link', async () => {
+  it('supports HeroPosterSlider stepping, System/Light/Dark theme toggle, and footer credits link', async () => {
     const user = userEvent.setup();
     renderHome();
 
@@ -68,10 +73,16 @@ describe('Home Page (Auto-Sliding 7-Photo Hero & Zero Repeats)', () => {
     await user.click(screen.getByRole('button', { name: 'Next poster' }));
     expect(screen.getByText('02 / 07')).toBeInTheDocument();
 
-    const reduceBtn = screen.getByRole('button', { name: /Reduce motion/i });
-    await user.click(reduceBtn);
-    expect(document.documentElement.classList.contains('reduce-motion')).toBe(true);
-    expect(document.documentElement.getAttribute('data-reduce-motion')).toBe('true');
+    const themeBtn = screen.getByRole('button', { name: /Theme: System/i });
+    expect(document.documentElement.getAttribute('data-theme-mode')).toBe('system');
+    await user.click(themeBtn);
+    expect(document.documentElement.getAttribute('data-theme-mode')).toBe('light');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    await user.click(themeBtn);
+    expect(document.documentElement.getAttribute('data-theme-mode')).toBe('dark');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    await user.click(themeBtn);
+    expect(document.documentElement.getAttribute('data-theme-mode')).toBe('system');
 
     expect(screen.getByRole('link', { name: 'Media credits' })).toHaveAttribute('href', '/credits');
     expect(
@@ -149,5 +160,26 @@ describe('Home Page (Auto-Sliding 7-Photo Hero & Zero Repeats)', () => {
       expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
       unmountPage();
     }
+  });
+
+  it('keeps UI in English by default when signing in as a Volunteer whose profile prefers Tamil', async () => {
+    const user = userEvent.setup();
+    render(
+      <ThemeProvider>
+        <AuthProvider>
+          <MemoryRouter initialEntries={['/login']}>
+            <AppRoutes />
+          </MemoryRouter>
+        </AuthProvider>
+      </ThemeProvider>
+    );
+
+    await user.type(await screen.findByLabelText(/Email address/i), 'karthik.s@resqlink.local');
+    await user.type(screen.getByLabelText(/^Password/i), 'Resqlink2026');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+
+    const portalTags = await screen.findAllByText('VOLUNTEER PORTAL');
+    expect(portalTags.length).toBeGreaterThan(0);
+    expect(document.documentElement.lang).toBe('en');
   });
 });

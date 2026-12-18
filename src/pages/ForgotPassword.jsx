@@ -139,7 +139,7 @@ export function ForgotPassword() {
                 {...registerEmail('email')}
               />
               <div className="flex flex-wrap items-center gap-4">
-                <Button type="submit" variant="primary" loading={submitting}>
+                <Button type="submit" variant="navy" loading={submitting}>
                   Send reset code
                 </Button>
                 <Link
@@ -191,7 +191,7 @@ export function ForgotPassword() {
               />
 
               <div className="flex flex-wrap items-center gap-4">
-                <Button type="submit" variant="primary" loading={submitting}>
+                <Button type="submit" variant="navy" loading={submitting}>
                   Update password
                 </Button>
                 <button

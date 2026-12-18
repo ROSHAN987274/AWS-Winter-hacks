@@ -17,7 +17,7 @@ import {
 import { loginSchema } from '../utils/validators';
 
 const DevDrawer =
-  import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true'
+  import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS !== 'false'
     ? lazy(() => import('../components/dev/DevMockAccountDrawer'))
     : null;
 
@@ -156,7 +156,7 @@ export function StaffLogin() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <Button
                     type="submit"
-                    variant="primary"
+                    variant="navy"
                     loading={submitting}
                   >
                     {t('nav.signIn')}
@@ -173,7 +173,7 @@ export function StaffLogin() {
           </div>
 
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded border border-border border-l-4 border-l-ink-900 bg-surface p-5">
+            <div className="rounded-r border border-border border-l-4 border-l-ink-900 bg-surface p-5">
               <h2 className="font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
                 {t('staffLogin.accessNoticeTitle')}
               </h2>

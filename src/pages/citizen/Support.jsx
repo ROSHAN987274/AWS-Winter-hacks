@@ -1,4 +1,5 @@
 import { CitizenLayout } from '../../components/layout/CitizenLayout';
+import { EmergencyCallPill } from '../../components/common/EmergencyCallPill';
 import { useTranslation } from '../../hooks/useTranslation';
 import { HELPLINES } from '../../utils/constants';
 
@@ -24,16 +25,27 @@ export function Support() {
           </h2>
           <dl className="mt-3 divide-y divide-border border-t border-border text-16">
             {HELPLINES.map((line) => (
-              <div key={line.number} className="flex justify-between py-2.5">
+              <div key={line.number} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                 <dt className="text-text-secondary">{t(`helpline.${line.number}`, line.label)}</dt>
-                <dd className="font-mono font-semibold text-ink-900 tabular-nums">
-                  {line.number}
+                <dd>
+                  <EmergencyCallPill
+                    number={line.number}
+                    label={`Call ${line.number}`}
+                    compact
+                  />
                 </dd>
               </div>
             ))}
-            <div className="flex justify-between py-2.5">
-              <dt className="text-text-secondary">desk@resqlink.in</dt>
-              <dd className="font-mono text-ink-900">desk@resqlink.in</dd>
+            <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+              <dt className="text-text-secondary">Coordination desk (pilot)</dt>
+              <dd className="font-mono text-ink-900">
+                <a
+                  href="mailto:desk@resqlink.in"
+                  className="underline hover:text-rescue-red-text"
+                >
+                  desk@resqlink.in
+                </a>
+              </dd>
             </div>
           </dl>
         </div>

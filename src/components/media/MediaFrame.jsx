@@ -24,7 +24,7 @@ export function MediaFrame({
   const resolvedCaption = caption || (item?.captionKey ? t(item.captionKey, item.alt) : item?.alt);
   const tiltClass = tilt === 'left' ? 'tilt-left' : tilt === 'right' ? 'tilt-right' : '';
 
-  const imgSrc = eager ? item.src : item.poster || item.src;
+  const imgSrc = item.src || item.poster;
 
   const content = (
     <figure className={`poster-photo-frame relative ${tiltClass} ${className}`}>
@@ -38,7 +38,7 @@ export function MediaFrame({
           height={item.height}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover contrast-[1.04] saturate-[1.06]"
         />
 
         {(sticker || accent) && (

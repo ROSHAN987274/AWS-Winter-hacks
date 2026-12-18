@@ -21,7 +21,7 @@ import {
 import { loginSchema } from '../utils/validators';
 
 const DevDrawer =
-  import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true'
+  import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS !== 'false'
     ? lazy(() => import('../components/dev/DevMockAccountDrawer'))
     : null;
 

@@ -4,7 +4,6 @@ import {
   CitizenScene,
   FlowDiagram,
   ModelDiagram,
-  VolunteerScene,
   Workflow3DDiagram,
 } from '../../assets/illustrations';
 import { DISASTER_MEDIA } from '../../assets/mediaConfig';
@@ -68,11 +67,14 @@ export function HowItWorks() {
       role: 'Volunteer',
       status: 'ACCEPTED',
       point: 'Qualified responders accept task, unlocking exact street directions.',
-      visual: (
-        <div className="poster-photo-frame bg-paper p-3">
-          <VolunteerScene />
-        </div>
-      ),
+      visual: mediaMap['rescue-raft-street'] ? (
+        <MediaFrame
+          item={mediaMap['rescue-raft-street']}
+          ratio="16/9"
+          sticker="Responder Dispatch"
+          overlayCaption
+        />
+      ) : null,
     },
     {
       num: '05',
