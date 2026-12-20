@@ -157,10 +157,12 @@ export function Register() {
                   noValidate
                   className="mt-6 space-y-6"
                 >
-                  <fieldset className="max-w-xl space-y-3 border-t border-border pt-4">
-                    <legend className="font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
-                      01  Account type
-                    </legend>
+                  <div className="max-w-xl border-t border-border pt-4">
+                    <fieldset className="m-0 min-w-0 border-0 p-0">
+                      <legend className="font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
+                        01  Account type
+                      </legend>
+                      <div className="mt-3 space-y-3">
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <label
                         htmlFor="reg-role-citizen"
@@ -219,12 +221,16 @@ export function Register() {
                         Error: {formErrors.role.message}
                       </p>
                     )}
-                  </fieldset>
+                      </div>
+                    </fieldset>
+                  </div>
 
-                  <fieldset className="max-w-xl space-y-4 border-t border-border pt-4">
-                    <legend className="font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
-                      02  Personal and contact details
-                    </legend>
+                  <div className="max-w-xl border-t border-border pt-4">
+                    <fieldset className="m-0 min-w-0 border-0 p-0">
+                      <legend className="font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
+                        02  Personal and contact details
+                      </legend>
+                      <div className="mt-3 space-y-4">
                     <Input
                       id="reg-fullName"
                       label={t('register.fullName')}
@@ -261,12 +267,16 @@ export function Register() {
                       options={LANGUAGES}
                       {...registerField('preferredLanguage')}
                     />
-                  </fieldset>
+                      </div>
+                    </fieldset>
+                  </div>
 
-                  <fieldset className="max-w-xl space-y-4 border-t border-border pt-4">
-                    <legend className="font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
-                      03  Password
-                    </legend>
+                  <div className="max-w-xl border-t border-border pt-4">
+                    <fieldset className="m-0 min-w-0 border-0 p-0">
+                      <legend className="font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
+                        03  Password
+                      </legend>
+                      <div className="mt-3 space-y-4">
                     <Input
                       id="reg-password"
                       type="password"
@@ -277,7 +287,9 @@ export function Register() {
                       error={formErrors.password?.message}
                       {...registerField('password')}
                     />
-                  </fieldset>
+                      </div>
+                    </fieldset>
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-4 border-t border-border pt-5">
                     <Button type="submit" variant="navy" loading={submitting}>

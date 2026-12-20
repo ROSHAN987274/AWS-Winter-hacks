@@ -18,12 +18,12 @@ import {
   EMERGENCY_STATUSES,
   PRIORITY_MAP,
 } from '../../utils/constants';
-import { formatDateTime } from '../../utils/formatters';
+import { formatDateTime, formatTimeShort } from '../../utils/formatters';
 
 export function History() {
   const { isMockMode } = useAuth();
   const { t } = useTranslation();
-  const { data, error, loading } = useEmergency();
+  const { data, error, loading, lastCheckedAt, refetch } = useEmergency();
 
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
@@ -93,12 +93,27 @@ export function History() {
               {t('history.subtitle')}
             </p>
           </div>
-          <Link
-            to="/citizen/report"
-            className="inline-flex min-h-[44px] items-center rounded bg-signal-critical px-4 py-2 text-16 font-semibold text-white hover:bg-signal-critical-text"
-          >
-            {t('nav.reportEmergency')}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {lastCheckedAt && (
+              <span className="font-mono text-14 text-text-secondary tabular-nums">
+                Last checked: {formatTimeShort(lastCheckedAt)}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={refetch}
+              disabled={loading}
+              className="min-h-[44px] rounded border border-border-input bg-surface px-3.5 py-2 text-14 font-medium text-ink-900 hover:bg-paper-200 disabled:opacity-60"
+            >
+              {loading ? 'Refreshing...' : t('citizenDash.refresh')}
+            </button>
+            <Link
+              to="/citizen/report"
+              className="inline-flex min-h-[44px] items-center rounded bg-signal-critical px-4 py-2 text-16 font-semibold text-white hover:bg-signal-critical-text"
+            >
+              {t('nav.reportEmergency')}
+            </Link>
+          </div>
         </div>
 
         {/* Search & Filter Bar */}

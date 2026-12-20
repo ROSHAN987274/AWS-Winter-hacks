@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from './useAuth';
 import { notificationService } from '../services/notificationService';
 import { clearPollingTimer, registerPollingTimer } from '../services/sessionCleanup';
@@ -8,10 +8,12 @@ export function useNotifications({ pollIntervalMs = 15000 } = {}) {
   const { user, isAuthenticated } = useAuth();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
+  const requestEpochRef = useRef(0);
 
   const canPoll = isAuthenticated && can(user, 'notification:read_own');
 
   const fetchNotifications = useCallback(async () => {
+    const requestEpoch = ++requestEpochRef.current;
     if (!canPoll) {
       setNotifications([]);
       return [];
@@ -19,15 +21,20 @@ export function useNotifications({ pollIntervalMs = 15000 } = {}) {
     setLoading(true);
     try {
       const list = await notificationService.listMine(user);
-      setNotifications(list);
+      if (requestEpoch === requestEpochRef.current) {
+        setNotifications(Array.isArray(list) ? list : []);
+      }
       return list;
     } finally {
-      setLoading(false);
+      if (requestEpoch === requestEpochRef.current) {
+        setLoading(false);
+      }
     }
   }, [canPoll, user]);
 
   useEffect(() => {
     if (!canPoll) {
+      requestEpochRef.current += 1;
       setNotifications([]);
       return undefined;
     }
@@ -39,10 +46,30 @@ export function useNotifications({ pollIntervalMs = 15000 } = {}) {
       fetchNotifications();
     }, pollIntervalMs);
 
+    const handleResumeRefresh = () => {
+      if (typeof document === 'undefined' || !document.hidden) {
+        fetchNotifications();
+      }
+    };
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', handleResumeRefresh);
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('focus', handleResumeRefresh);
+    }
+
     const unregister = registerPollingTimer(intervalId);
     return () => {
+      requestEpochRef.current += 1;
       unregister();
       clearPollingTimer(intervalId);
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleResumeRefresh);
+      }
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('focus', handleResumeRefresh);
+      }
     };
   }, [canPoll, fetchNotifications, pollIntervalMs]);
 

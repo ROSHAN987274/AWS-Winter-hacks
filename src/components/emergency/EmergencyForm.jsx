@@ -296,10 +296,12 @@ export function EmergencyForm({ user, onSubmitRequest }) {
       )}
 
       {/* Fieldset 01: Category, Priority, Count, Language */}
-      <fieldset className="space-y-5 rounded border border-border bg-surface p-4 sm:p-5">
-        <legend className="px-1 font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
-          {t('report.legend01')}
-        </legend>
+      <div className="rounded border border-border bg-surface p-4 sm:p-5">
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="w-full border-b border-border pb-2.5 font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
+            {t('report.legend01')}
+          </legend>
+          <div className="mt-4 space-y-5">
 
         <Select
           id="report-category"
@@ -316,10 +318,10 @@ export function EmergencyForm({ user, onSubmitRequest }) {
         />
 
         <div className="space-y-2">
-          <span className="block text-16 font-medium text-text-primary">
+          <span className="block text-16 font-semibold text-ink-900">
             {t('report.urgencyLabel')}
-            <span className="ml-1 text-14 font-normal text-signal-critical-text">
-              (required)
+            <span className="ml-1 font-bold text-rescue-red-text" aria-hidden="true">
+              *
             </span>
           </span>
           <p className="text-14 text-text-secondary">
@@ -370,11 +372,11 @@ export function EmergencyForm({ user, onSubmitRequest }) {
           <div className="space-y-1.5">
             <label
               htmlFor="report-affectedCount"
-              className="block text-16 font-medium text-text-primary"
+              className="block text-16 font-semibold text-ink-900"
             >
               {t('report.peopleLabel')}
-              <span className="ml-1 text-14 font-normal text-signal-critical-text">
-                (required)
+              <span className="ml-1 font-bold text-rescue-red-text" aria-hidden="true">
+                *
               </span>
             </label>
             <p className="text-14 text-text-secondary">
@@ -425,13 +427,17 @@ export function EmergencyForm({ user, onSubmitRequest }) {
             {...register('preferredLanguage')}
           />
         </div>
-      </fieldset>
+          </div>
+        </fieldset>
+      </div>
 
       {/* Fieldset 02: Situation & Required Assistance */}
-      <fieldset className="space-y-5 rounded border border-border bg-surface p-4 sm:p-5">
-        <legend className="px-1 font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
-          {t('report.legend02')}
-        </legend>
+      <div className="rounded border border-border bg-surface p-4 sm:p-5">
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="w-full border-b border-border pb-2.5 font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
+            {t('report.legend02')}
+          </legend>
+          <div className="mt-4 space-y-5">
 
         <Textarea
           id="report-description"
@@ -474,13 +480,17 @@ export function EmergencyForm({ user, onSubmitRequest }) {
             })}
           </div>
         </div>
-      </fieldset>
+          </div>
+        </fieldset>
+      </div>
 
       {/* Fieldset 03: GPS Location & Manual Address Fallback */}
-      <fieldset className="space-y-4 rounded border border-border bg-surface p-4 sm:p-5">
-        <legend className="px-1 font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
-          {t('report.legend03')}
-        </legend>
+      <div className="rounded border border-border bg-surface p-4 sm:p-5">
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="w-full border-b border-border pb-2.5 font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
+            {t('report.legend03')}
+          </legend>
+          <div className="mt-4 space-y-4">
 
         <div className="space-y-2 border-b border-border pb-4">
           <p className="text-14 text-text-secondary">
@@ -556,13 +566,17 @@ export function EmergencyForm({ user, onSubmitRequest }) {
           error={errors.address?.message}
           {...register('address')}
         />
-      </fieldset>
+          </div>
+        </fieldset>
+      </div>
 
       {/* Fieldset 04: Contact & Optional Photo */}
-      <fieldset className="space-y-4 rounded border border-border bg-surface p-4 sm:p-5">
-        <legend className="px-1 font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
-          {t('report.legend04')}
-        </legend>
+      <div className="rounded border border-border bg-surface p-4 sm:p-5">
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="w-full border-b border-border pb-2.5 font-mono text-14 font-semibold uppercase tracking-wide text-ink-900">
+            {t('report.legend04')}
+          </legend>
+          <div className="mt-4 space-y-4">
 
         <Input
           id="report-contactPhone"
@@ -639,7 +653,9 @@ export function EmergencyForm({ user, onSubmitRequest }) {
             </p>
           )}
         </div>
-      </fieldset>
+          </div>
+        </fieldset>
+      </div>
 
       {/* Sticky mobile submit bar */}
       <div className="sticky bottom-0 z-20 border-t border-border bg-surface p-3 sm:static sm:border-0 sm:bg-transparent sm:p-0">

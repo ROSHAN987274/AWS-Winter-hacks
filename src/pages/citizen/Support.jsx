@@ -40,8 +40,8 @@ export function Support() {
               <dt className="text-text-secondary">Coordination desk (pilot)</dt>
               <dd className="font-mono text-ink-900">
                 <a
-                  href="mailto:desk@resqlink.in"
-                  className="underline hover:text-rescue-red-text"
+                  href="mailto:desk@resqlink.in?subject=ResQLink%20Citizen%20Support"
+                  className="break-all underline hover:text-rescue-red-text"
                 >
                   desk@resqlink.in
                 </a>

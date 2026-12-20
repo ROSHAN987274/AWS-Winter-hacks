@@ -5,7 +5,7 @@ import { useNotifications } from '../../hooks/useNotifications';
 import { formatDateTime } from '../../utils/formatters';
 
 export function NotificationBell() {
-  const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
+  const { notifications, unreadCount, markAsRead, markAllAsRead, refetch } = useNotifications();
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
 
@@ -33,7 +33,13 @@ export function NotificationBell() {
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => {
+          setOpen((prev) => {
+            const next = !prev;
+            if (next) refetch();
+            return next;
+          });
+        }}
         aria-expanded={open}
         aria-label={`Notifications (${unreadCount} unread)`}
         className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-control border border-ink-700 px-2.5 text-paper hover:bg-ink-700 hover:text-white"
@@ -92,7 +98,7 @@ export function NotificationBell() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-14 font-semibold uppercase text-text-secondary">
-                      {item.category.replace(/_/g, ' ')}
+                      {(item.category || 'UPDATE').replace(/_/g, ' ')}
                     </span>
                     <span className="font-mono text-14 text-text-muted tabular-nums">
                       {formatDateTime(item.createdAt)}

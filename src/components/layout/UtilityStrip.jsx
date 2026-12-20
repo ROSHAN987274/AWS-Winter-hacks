@@ -9,7 +9,11 @@ export function UtilityStrip() {
   const { t, language, setLanguage } = useTranslation();
   const { requestCall } = useHelplineCall();
   const { themeMode, cycleThemeMode } = useTheme();
-  const [largeText, setLargeText] = useState(false);
+  const [largeText, setLargeText] = useState(
+    () =>
+      typeof document !== 'undefined' &&
+      document.documentElement.classList.contains('text-scale-lg')
+  );
 
   useEffect(() => {
     const root = document.documentElement;

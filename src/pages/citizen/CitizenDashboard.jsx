@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CitizenLayout } from '../../components/layout/CitizenLayout';
+import { EmergencyCallPill } from '../../components/common/EmergencyCallPill';
 import { EmergencyCard } from '../../components/emergency/EmergencyCard';
 import { EmptyState } from '../../components/common/EmptyState';
 import { ErrorBanner } from '../../components/common/ErrorBanner';
@@ -10,13 +11,13 @@ import { useAuth } from '../../hooks/useAuth';
 import { useEmergency } from '../../hooks/useEmergency';
 import { useTranslation } from '../../hooks/useTranslation';
 import { CATEGORY_MAP, HELPLINES, PRIORITY_MAP } from '../../utils/constants';
-import { formatDateTime, formatPhoneDisplay } from '../../utils/formatters';
+import { formatDateTime, formatPhoneDisplay, formatTimeShort } from '../../utils/formatters';
 import { can } from '../../utils/permissions';
 
 export function CitizenDashboard() {
   const { user, isMockMode } = useAuth();
   const { t } = useTranslation();
-  const { data, error, loading, refetch } = useEmergency();
+  const { data, error, loading, lastCheckedAt, refetch } = useEmergency();
 
   const canCreate = can(user, 'emergency:create');
   const emergencies = Array.isArray(data) ? data : [];
@@ -105,13 +106,21 @@ export function CitizenDashboard() {
             >
               {t('citizenDash.sec01')}
             </h2>
-            <button
-              type="button"
-              onClick={refetch}
-              className="min-h-[36px] rounded border border-border-input bg-surface px-3 py-1 text-14 font-medium text-ink-900 hover:bg-paper-200"
-            >
-              {t('citizenDash.refresh')}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {lastCheckedAt && (
+                <span className="font-mono text-14 text-text-secondary tabular-nums">
+                  Last checked: {formatTimeShort(lastCheckedAt)}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={refetch}
+                disabled={loading}
+                className="min-h-[36px] rounded border border-border-input bg-surface px-3 py-1 text-14 font-medium text-ink-900 hover:bg-paper-200 disabled:opacity-60"
+              >
+                {loading ? 'Refreshing...' : t('citizenDash.refresh')}
+              </button>
+            </div>
           </div>
 
           {loading && emergencies.length === 0 ? (
@@ -300,17 +309,24 @@ export function CitizenDashboard() {
               </p>
               <dl className="mt-3 divide-y divide-border border-t border-border">
                 {HELPLINES.map((line) => (
-                  <div key={line.number} className="flex justify-between py-2">
+                  <div key={line.number} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <dt className="text-text-secondary">{t(`helpline.${line.number}`, line.label)}</dt>
-                    <dd className="font-mono font-semibold text-ink-900 tabular-nums">
-                      {line.number}
+                    <dd>
+                      <EmergencyCallPill
+                        number={line.number}
+                        label={`Call ${line.number}`}
+                        compact
+                      />
                     </dd>
                   </div>
                 ))}
-                <div className="flex justify-between py-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <dt className="text-text-secondary">Citizen desk email</dt>
                   <dd className="font-mono text-ink-900">
-                    <a href="mailto:desk@resqlink.in" className="underline hover:text-rescue-red-text">
+                    <a
+                      href="mailto:desk@resqlink.in?subject=ResQLink%20Citizen%20Support"
+                      className="break-all underline hover:text-rescue-red-text"
+                    >
                       desk@resqlink.in
                     </a>
                   </dd>

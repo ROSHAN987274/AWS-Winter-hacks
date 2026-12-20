@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from './useAuth';
 import { emergencyService } from '../services/emergencyService';
 import { clearPollingTimer, registerPollingTimer } from '../services/sessionCleanup';
@@ -20,10 +20,12 @@ export function useEmergency({
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [lastCheckedAt, setLastCheckedAt] = useState(null);
+  const requestEpochRef = useRef(0);
 
   const canPoll = isAuthenticated && can(user, 'emergency:read_own');
 
   const fetchData = useCallback(async () => {
+    const requestEpoch = ++requestEpochRef.current;
     if (!canPoll) {
       setData(null);
       setTimeline([]);
@@ -39,6 +41,7 @@ export function useEmergency({
           emergencyService.getMine(user, emergencyId),
           emergencyService.getMyTimeline(user, emergencyId),
         ]);
+        if (requestEpoch !== requestEpochRef.current) return null;
         setData(record);
         setTimeline(Array.isArray(history) ? history : []);
         setLastCheckedAt(new Date().toISOString());
@@ -46,20 +49,26 @@ export function useEmergency({
       }
 
       const list = await emergencyService.listMine(user);
+      if (requestEpoch !== requestEpochRef.current) return null;
       setData(list);
       setTimeline([]);
       setLastCheckedAt(new Date().toISOString());
       return list;
     } catch (err) {
-      setError(err);
+      if (requestEpoch === requestEpochRef.current) {
+        setError(err);
+      }
       return null;
     } finally {
-      setLoading(false);
+      if (requestEpoch === requestEpochRef.current) {
+        setLoading(false);
+      }
     }
   }, [canPoll, emergencyId, user]);
 
   useEffect(() => {
     if (!canPoll) {
+      requestEpochRef.current += 1;
       setData(null);
       setTimeline([]);
       setError(null);
@@ -74,6 +83,7 @@ export function useEmergency({
         fetchData();
       });
       return () => {
+        requestEpochRef.current += 1;
         if (typeof unsubscribe === 'function') unsubscribe();
       };
     }
@@ -83,22 +93,29 @@ export function useEmergency({
       fetchData();
     }, pollIntervalMs);
 
-    const handleVisibilityChange = () => {
-      if (typeof document !== 'undefined' && !document.hidden) {
+    const handleResumeRefresh = () => {
+      if (typeof document === 'undefined' || !document.hidden) {
         fetchData();
       }
     };
 
     if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', handleVisibilityChange);
+      document.addEventListener('visibilitychange', handleResumeRefresh);
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('focus', handleResumeRefresh);
     }
 
     const unregister = registerPollingTimer(intervalId);
     return () => {
+      requestEpochRef.current += 1;
       unregister();
       clearPollingTimer(intervalId);
       if (typeof document !== 'undefined') {
-        document.removeEventListener('visibilitychange', handleVisibilityChange);
+        document.removeEventListener('visibilitychange', handleResumeRefresh);
+      }
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('focus', handleResumeRefresh);
       }
     };
   }, [canPoll, emergencyId, fetchData, pollIntervalMs, subscribeUpdates]);

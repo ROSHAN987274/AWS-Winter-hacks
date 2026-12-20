@@ -59,17 +59,21 @@ html[data-theme='dark'] .text-teal-text {
   color: #7CE0D3;
 }
 
-html[data-theme='dark'] .bg-amber-tint {
+html[data-theme='dark'] .bg-amber-tint,
+html[data-theme='dark'] .bg-signal-high-bg {
   background-color: #36210C;
 }
-html[data-theme='dark'] .text-amber-text {
+html[data-theme='dark'] .text-amber-text,
+html[data-theme='dark'] .text-signal-high-text {
   color: #FFB273;
 }
 
-html[data-theme='dark'] .bg-sun-tint {
+html[data-theme='dark'] .bg-sun-tint,
+html[data-theme='dark'] .bg-signal-medium-bg {
   background-color: #342A08;
 }
-html[data-theme='dark'] .text-sun-text {
+html[data-theme='dark'] .text-sun-text,
+html[data-theme='dark'] .text-signal-medium-text {
   color: #FFE066;
 }
 
